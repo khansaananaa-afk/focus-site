@@ -18,8 +18,8 @@ function home(){show(`
  <div class="card center" style="margin:0"><div class="ico">🎯</div><h3>الاندفاعية</h3><p class="small">التصرف أو الكلام بسرعة قبل التفكير أو صعوبة الانتظار.</p></div>
 </div>
 <div class="grid2" style="margin-bottom:16px">
- <div class="card" style="margin:0">⏱️ المدة التقريبية: 8 – 10 دقائق</div>
- <div class="card" style="margin:0">📝 عدد الأسئلة: 33 سؤالاً</div>
+ <div class="card" style="margin:0">⏱️ المدة التقريبية: 12 – 15 دقيقة</div>
+ <div class="card" style="margin:0">📝 عدد الأسئلة: ${QUESTIONS.length} سؤالاً</div>
 </div>
 <div class="note">ℹ️ تنبيه: هذا فحص استكشافي وليس تشخيصاً طبياً. لا يمكنه تأكيد أو نفي الإصابة بـ ADHD، والتشخيص يتم فقط من قبل طبيب أو أخصائي مؤهل.</div>
 <div class="center"><button class="btn" style="font-size:18px" onclick="info()">ابدأ الفحص</button></div>`)}
@@ -56,7 +56,7 @@ ${p.age==='12-17'?'<div class="card small">يُفضّل مشاركة هذه ال
 <h2>تحليل كل محور</h2>${a.groups.map(g=>`<div class="card"><div class="lv"><h3>${g.label}</h3><span style="color:var(--skyd);font-weight:700">${LEVELS[g.level]}</span></div><p class="small" style="margin:4px 0 0">${g.desc}</p></div>`).join('')}
 <div class="card"><h2>أكثر الصعوبات التي أبلغت عنها</h2>${a.top.length?a.top.map(q=>`<div class="li"><span>${q.text}</span><b>${AL[S.answers[q.id]]}</b></div>`).join(''):'<p class="small">لم تُجب بـ«غالباً» أو «دائماً» على أي سؤال.</p>'}</div>
 <div class="card"><h2>التقرير الشخصي</h2>
-<div class="grid3 small" style="margin-bottom:12px"><div>تاريخ الفحص<br><b>${date}</b></div><div>الفئة العمرية<br><b>${p.age==='12-17'?'من 12 إلى 17 سنة':'18 سنة فأكثر'}</b></div><div>الأسئلة المجاب عنها<br><b>${a.answered} من 33</b></div></div>
+<div class="grid3 small" style="margin-bottom:12px"><div>تاريخ الفحص<br><b>${date}</b></div><div>الفئة العمرية<br><b>${p.age==='12-17'?'من 12 إلى 17 سنة':'18 سنة فأكثر'}</b></div><div>الأسئلة المجاب عنها<br><b>${a.answered} من ${QUESTIONS.length}</b></div></div>
 <p><b>التوصية:</b> ${r[0]}</p>
 <div class="warn">⚠️ تنبيه طبي: هذا التقرير نتيجة فحص استكشافي ولا يُعد تشخيصاً طبياً. لا يؤكد ولا ينفي وجود ADHD، ولا يغني عن تقييم طبيب أو أخصائي نفسي مؤهل.</div>
 <div class="row no-print"><button class="btn" onclick="window.print()">⬇️ تحميل التقرير PDF</button><button class="btn ghost" onclick="window.print()">🖨️ طباعة التقرير</button><button class="btn ghost" onclick="S.profile={age:'',diag:'',first:''};S.answers={};S.i=0;home()">🔄 إعادة الفحص</button></div>
